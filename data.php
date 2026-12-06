@@ -1,4 +1,12 @@
 
+<?php
+include 'koneksi.php';
+
+// Mengambil seluruh data laporan
+$query = "SELECT * FROM laporan ORDER BY id DESC";
+$result = mysqli_query($conn, $query);
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -84,56 +92,6 @@
 
     <div class="riwayat-container">
 
-        <!-- JUDUL HALAMAN -->
-
-        <div class="riwayat-header">
-
-            <h1>Riwayat Laporan</h1>
-
-            <p>
-                Lihat dan pantau riwayat laporan kerusakan
-                fasilitas di lingkungan kampus.
-            </p>
-
-        </div>
-
-
-        <!-- PENCARIAN DAN FILTER -->
-
-        <div class="filter-container">
-
-            <div class="pencarian">
-
-                <input
-                    type="text"
-                    placeholder="Cari berdasarkan judul atau nomor laporan..."
-                >
-
-                <button type="button">Cari</button>
-
-            </div>
-
-            <div class="filter-status">
-
-                <select>
-
-                    <option value="">Semua Status</option>
-
-                    <option value="menunggu">Menunggu</option>
-
-                    <option value="diproses">Diproses</option>
-
-                    <option value="selesai">Selesai</option>
-
-                    <option value="ditolak">Ditolak</option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-
         <!-- TABEL RIWAYAT LAPORAN -->
 
         <div class="tabel-container">
@@ -147,48 +105,77 @@
             <table class="tabel-riwayat">
 
                 <thead>
-
                     <tr>
-
                         <th>No</th>
-
-                        <th>Nomor Laporan</th>
-
-                        <th>Judul Laporan</th>
-
-                        <th>Tanggal</th>
-
+                        <th>Nama Pelapor</th>
                         <th>Lokasi</th>
-
-                        <th>Status</th>
-
-                        <th>Aksi</th>
-
+                        <th>Fasilitas</th>
+                        <th>Urgensi</th>
+                        <th>Tanggal</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
 
-                    <!-- DATA LAPORAN DARI DATABASE AKAN DITAMPILKAN DI SINI -->
+                    <!-- DATA LAPORAN DARI DATABASE -->
 
-                    <tr>
+                    <?php if (mysqli_num_rows($result) > 0) : ?>
 
-                        <td colspan="7" class="data-kosong">
+                        <?php $no = 1; while ($row = mysqli_fetch_assoc($result)) : ?>
 
-                            <div class="kosong-icon">
-                                &#128196;
-                            </div>
+                            <tr>
 
-                            <p>Belum ada laporan</p>
+                                <td><?= $no++; ?></td>
 
-                            <span>
-                                Data laporan akan ditampilkan di sini.
-                            </span>
+                                <td><?= htmlspecialchars($row['nama_pelapor']); ?></td>
 
-                        </td>
+                                <td><?= htmlspecialchars($row['lokasi']); ?></td>
 
-                    </tr>
+                                <td><?= htmlspecialchars($row['nama_fasilitas']); ?></td>
+
+                                <td>
+                                    <?php
+                                    $urgensi = strtolower($row['urgensi']);
+
+                                    if ($urgensi == 'rendah') {
+                                        echo '<span class="badge-rendah">Rendah</span>';
+                                    } elseif ($urgensi == 'sedang') {
+                                        echo '<span class="badge-sedang">Sedang</span>';
+                                    } elseif ($urgensi == 'tinggi') {
+                                        echo '<span class="badge-tinggi">Tinggi</span>';
+                                    } else {
+                                        echo '-';
+                                    }
+                                    ?>
+                                </td>
+
+                                <td><?= htmlspecialchars($row['tanggal']); ?></td>
+
+                            </tr>
+
+                        <?php endwhile; ?>
+
+                    <?php else : ?>
+
+                        <tr>
+
+                            <td colspan="6" class="data-kosong">
+
+                                <div class="kosong-icon">
+                                    &#128196;
+                                </div>
+
+                                <p>Belum ada laporan</p>
+
+                                <span>
+                                    Data laporan akan ditampilkan di sini.
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endif; ?>
 
                 </tbody>
 
