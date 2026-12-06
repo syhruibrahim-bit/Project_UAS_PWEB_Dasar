@@ -1,11 +1,23 @@
 <?php
 include 'koneksi.php';
 
-$total    = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS jml FROM laporan"))['jml'];
-$menunggu = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS jml FROM laporan WHERE status='Menunggu'"))['jml'];
-$diproses = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS jml FROM laporan WHERE status='Diproses'"))['jml'];
-$selesai  = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS jml FROM laporan WHERE status='Selesai'"))['jml'];
-$terbaru  = mysqli_query($conn, "SELECT * FROM laporan ORDER BY id DESC LIMIT 5");
+// Menghitung tingkat urgensi laporan
+$rendah = mysqli_fetch_assoc(mysqli_query($conn,
+    "SELECT COUNT(*) AS jml FROM laporan WHERE LOWER(urgensi) = 'rendah'"
+))['jml'];
+
+$sedang = mysqli_fetch_assoc(mysqli_query($conn,
+    "SELECT COUNT(*) AS jml FROM laporan WHERE LOWER(urgensi) = 'sedang'"
+))['jml'];
+
+$tinggi = mysqli_fetch_assoc(mysqli_query($conn,
+    "SELECT COUNT(*) AS jml FROM laporan WHERE LOWER(urgensi) = 'tinggi'"
+))['jml'];
+
+// Mengambil 5 laporan terbaru
+$terbaru = mysqli_query($conn,
+    "SELECT * FROM laporan ORDER BY id DESC LIMIT 5"
+);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -113,36 +125,34 @@ $terbaru  = mysqli_query($conn, "SELECT * FROM laporan ORDER BY id DESC LIMIT 5"
     </div>
 
 
-    <!-- STATISTIK LAPORAN -->
-    <div class="statistik">
+    <!-- TINGKAT URGENSI LAPORAN -->
+<div class="statistik">
 
-        <h2>Statistik Laporan</h2>
+    <h2>Tingkat Urgensi Laporan</h2>
 
-        <div class="statistik-container">
+    <div class="statistik-container">
 
-            <div class="statistik-card">
-                <h3><?= $total; ?></h3>
-                <p>Total Laporan</p>
-            </div>
+        <!-- URGENSI RENDAH -->
+        <div class="statistik-card urgensi-rendah">
+            <h3><?= $rendah; ?></h3>
+            <p>Rendah</p>
+        </div>
 
-            <div class="statistik-card">
-                <h3><?= $menunggu; ?></h3>
-                <p>Menunggu</p>
-            </div>
+        <!-- URGENSI SEDANG -->
+        <div class="statistik-card urgensi-sedang">
+            <h3><?= $sedang; ?></h3>
+            <p>Sedang</p>
+        </div>
 
-            <div class="statistik-card">
-                <h3><?= $diproses; ?></h3>
-                <p>Sedang Diproses</p>
-            </div>
-
-            <div class="statistik-card">
-                <h3><?= $selesai; ?></h3>
-                <p>Selesai</p>
-            </div>
-
+        <!-- URGENSI TINGGI -->
+        <div class="statistik-card urgensi-tinggi">
+            <h3><?= $tinggi; ?></h3>
+            <p>Tinggi</p>
         </div>
 
     </div>
+
+</div>
 
 
     <!-- LAPORAN TERBARU -->
