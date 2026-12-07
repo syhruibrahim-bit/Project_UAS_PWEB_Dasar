@@ -1,3 +1,6 @@
+<?php
+require_once 'layout.php';
+?>
 
 <!DOCTYPE html>
 <html lang="id">
@@ -15,80 +18,7 @@
 
     <!-- NAVBAR -->
 
-    <div class="navbar">
-
-        <!-- LOGO -->
-        <div class="logo">
-            <h2>LaporKampus</h2>
-        </div>
-
-        <!-- MENU NAVBAR -->
-        <ul>
-
-            <li>
-                <a href="index.php">Beranda</a>
-            </li>
-
-            <li>
-                <a href="form.php">Buat Laporan</a>
-            </li>
-
-            <li>
-                <a href="data.php">Data Laporan</a>
-            </li>
-
-            <!-- DROPDOWN KATEGORI -->
-            <li class="dropdown">
-
-                <details>
-                    <summary>Kategori</summary>
-
-                    <ul class="dropdown-content">
-
-                        <li>
-                            <a href="kategori.php?kategori=elektronik">
-                                Elektronik
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="kategori.php?kategori=perabot">
-                                Perabot
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="kategori.php?kategori=kelistrikan">
-                                Kelistrikan
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="kategori.php?kategori=bangunan">
-                                Bangunan
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="kategori.php?kategori=sanitasi">
-                                Sanitasi
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="kategori.php?kategori=komputer-jaringan">
-                                Komputer dan Jaringan
-                            </a>
-                        </li>
-
-                    </ul>
-                </details>
-
-            </li>
-
-        </ul>
-
-    </div>
+    <?php navbar(); ?>
 
 
     <!-- JUDUL HALAMAN -->
@@ -189,12 +119,7 @@
 
 
     <!-- FOOTER -->
-
-    <div class="footer">
-        <p>
-            &copy; 2026 LaporKampus - Universitas Negeri Gorontalo
-        </p>
-    </div>
+    <?php footer(); ?>
 
 </body>
 

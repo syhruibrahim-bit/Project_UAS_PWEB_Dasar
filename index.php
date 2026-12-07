@@ -1,6 +1,8 @@
 
 <?php
 include 'koneksi.php';
+require_once 'layout.php';
+require_once 'tabel.php';
 
 $query_urgensi = mysqli_query($conn, "
     SELECT
@@ -34,37 +36,7 @@ $terbaru = mysqli_query($conn,
 
 <body>
 
-    <!-- NAVBAR -->
-
-    <div class="navbar">
-
-        <div class="logo">
-            <h2>LaporKampus</h2>
-        </div>
-
-        <ul>
-            <li><a href="index.php">Beranda</a></li>
-            <li><a href="form.php">Buat Laporan</a></li>
-            <li><a href="data.php">Data Laporan</a></li>
-
-            <li class="dropdown">
-                <details>
-                    <summary>Kategori</summary>
-
-                    <ul class="dropdown-content">
-                        <li><a href="kategori.php?kategori=elektronik">Elektronik</a></li>
-                        <li><a href="kategori.php?kategori=perabot">Perabot</a></li>
-                        <li><a href="kategori.php?kategori=kelistrikan">Kelistrikan</a></li>
-                        <li><a href="kategori.php?kategori=bangunan">Bangunan</a></li>
-                        <li><a href="kategori.php?kategori=sanitasi">Sanitasi</a></li>
-                        <li><a href="kategori.php?kategori=komputer-jaringan">Komputer dan Jaringan</a></li>
-                    </ul>
-                </details>
-            </li>
-        </ul>
-
-    </div>
-
+    <?php navbar(); ?>
 
     <!-- BANNER -->
 
@@ -117,79 +89,13 @@ $terbaru = mysqli_query($conn,
 
     <h2>Laporan Terbaru</h2>
 
-    <div class="tabel-container">
-
-        <table class="tabel-riwayat">
-
-            <tr>
-                <th>No</th>
-                <th>Nama Pelapor</th>
-                <th>Lokasi</th>
-                <th>Fasilitas</th>
-                <th>Urgensi</th>
-                <th>Tanggal</th>
-            </tr>
-
-            <?php if (mysqli_num_rows($terbaru) > 0) { ?>
-
-                <?php
-                $no = 1;
-
-                while ($row = mysqli_fetch_assoc($terbaru)) {
-                ?>
-
-                    <tr>
-                        <td><?= $no++; ?></td>
-                        <td><?= htmlspecialchars($row['nama_pelapor']); ?></td>
-                        <td><?= htmlspecialchars($row['lokasi']); ?></td>
-                        <td><?= htmlspecialchars($row['nama_fasilitas']); ?></td>
-                        <td>
-                            <?php
-                            $urgensi = strtolower($row['urgensi']);
-
-                            if ($urgensi == 'rendah') {
-                                echo '<span class="badge-rendah">Rendah</span>';
-                            } elseif ($urgensi == 'sedang') {
-                                echo '<span class="badge-sedang">Sedang</span>';
-                            } elseif ($urgensi == 'tinggi') {
-                                echo '<span class="badge-tinggi">Tinggi</span>';
-                            } else {
-                                echo '-';
-                            }
-                            ?>
-                        </td>
-                        <td><?= htmlspecialchars($row['tanggal']); ?></td>
-                    </tr>
-
-                <?php } ?>
-
-            <?php } else { ?>
-
-                <tr>
-                    <td colspan="6">Belum ada laporan.</td>
-                </tr>
-
-            <?php } ?>
-
-        </table>
-
-    </div>
-
-    <a href="data.php" class="lihat-semua">
-        Lihat Semua Laporan
-    </a>
+    <?php tabel(3, false, true); ?>
 
 </div>
 
     <!-- FOOTER -->
 
-    <div class="footer">
-
-        <p>
-            &copy; 2026 LaporKampus - Universitas Negeri Gorontalo
-        </p>
-
-    </div>
+<?php footer(); ?>
 
 </body>
 </html>

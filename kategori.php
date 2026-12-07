@@ -1,5 +1,6 @@
 
 <?php
+require_once 'layout.php';
 $kategori = $_GET['kategori'] ?? 'elektronik';
 
 if ($kategori == "elektronik") {
@@ -75,34 +76,7 @@ if ($kategori == "elektronik") {
 
     <!-- NAVBAR -->
 
-    <div class="navbar">
-
-        <div class="logo">
-            <h2>LaporKampus</h2>
-        </div>
-
-        <ul>
-            <li><a href="index.php">Beranda</a></li>
-            <li><a href="form.php">Buat Laporan</a></li>
-            <li><a href="data.php">Data Laporan</a></li>
-
-            <li class="dropdown">
-                <details>
-                    <summary>Kategori</summary>
-
-                    <ul class="dropdown-content">
-                        <li><a href="kategori.php?kategori=elektronik">Elektronik</a></li>
-                        <li><a href="kategori.php?kategori=perabot">Perabot</a></li>
-                        <li><a href="kategori.php?kategori=kelistrikan">Kelistrikan</a></li>
-                        <li><a href="kategori.php?kategori=bangunan">Bangunan</a></li>
-                        <li><a href="kategori.php?kategori=sanitasi">Sanitasi</a></li>
-                        <li><a href="kategori.php?kategori=komputer-jaringan">Komputer dan Jaringan</a></li>
-                    </ul>
-                </details>
-            </li>
-        </ul>
-
-    </div>
+    <?php navbar(); ?>
 
 
     <!-- KONTEN KATEGORI -->
@@ -223,13 +197,6 @@ if ($kategori == "elektronik") {
 
 
     <!-- FOOTER -->
-
-    <div class="footer">
-        <p>
-            &copy; 2026 LaporKampus.
-            Sistem Pelaporan Kerusakan Fasilitas Kampus.
-        </p>
-    </div>
-
+    <?php footer(); ?>
 </body>
 </html>
